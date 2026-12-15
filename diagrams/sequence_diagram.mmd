@@ -1,0 +1,71 @@
+sequenceDiagram
+    actor User
+    participant Browser
+    participant Views as Django Views
+    participant Form as StickyNoteForm
+    participant Model as StickyNote Model
+    participant DB as SQLite Database
+
+    User->>Browser: Open application
+    Browser->>Views: GET note_list
+    Views->>Model: Retrieve all notes
+    Model->>DB: SELECT notes
+    DB-->>Model: Return records
+    Model-->>Views: Return notes
+    Views-->>Browser: Render notes list
+    Browser-->>User: Display notes
+
+    opt Create a note
+        User->>Browser: Submit title and content
+        Browser->>Views: POST note_create
+        Views->>Form: Validate submitted data
+        Form-->>Views: Validation result
+        alt Valid input
+            Views->>Model: Save new note
+            Model->>DB: INSERT note
+            DB-->>Model: Confirm saved record
+            Views-->>Browser: Redirect to note_list
+        else Invalid input
+            Views-->>Browser: Redisplay form with errors
+        end
+    end
+
+    opt View note details
+        User->>Browser: Open a note
+        Browser->>Views: GET note_detail(pk)
+        Views->>Model: Retrieve note
+        Model->>DB: SELECT note
+        DB-->>Model: Return note
+        Model-->>Views: Return note
+        Views-->>Browser: Render note detail
+    end
+
+    opt Edit a note
+        User->>Browser: Submit updated information
+        Browser->>Views: POST note_update(pk)
+        Views->>Model: Retrieve existing note
+        Model->>DB: SELECT note
+        DB-->>Model: Return note
+        Views->>Form: Validate updated data
+        Form-->>Views: Validation result
+        alt Valid input
+            Views->>Model: Save updated note
+            Model->>DB: UPDATE note
+            DB-->>Model: Confirm update
+            Views-->>Browser: Redirect to note detail
+        else Invalid input
+            Views-->>Browser: Redisplay form with errors
+        end
+    end
+
+    opt Delete a note
+        User->>Browser: Request deletion
+        Browser->>Views: GET note_delete(pk)
+        Views-->>Browser: Display confirmation
+        User->>Browser: Confirm deletion
+        Browser->>Views: POST note_delete(pk)
+        Views->>Model: Delete note
+        Model->>DB: DELETE note
+        DB-->>Model: Confirm deletion
+        Views-->>Browser: Redirect to note_list
+    end

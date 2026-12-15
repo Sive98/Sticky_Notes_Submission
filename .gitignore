@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.env
+.DS_Store
+.idea/
+.vscode/
+
+diagrams/Sticky_Notes_Submission.zip
+diagrams/06-049-2 Django – Sticky Notes Application Part 2.pdf

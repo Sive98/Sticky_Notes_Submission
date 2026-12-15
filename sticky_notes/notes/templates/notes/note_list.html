@@ -1,0 +1,22 @@
+{% extends "notes/base.html" %}
+{% block title %}My Sticky Notes{% endblock %}
+{% block content %}
+<div class="topbar">
+    <div><h1>My Sticky Notes</h1><p class="muted">Capture your thoughts and reminders.</p></div>
+    <a class="button" href="{% url 'note_create' %}">+ Create New Note</a>
+</div>
+{% if notes %}
+<div class="notes">
+    {% for note in notes %}
+    <article class="note">
+        <h2>{{ note.title }}</h2>
+        <p>{{ note.content|truncatechars:140|linebreaksbr }}</p>
+        <p class="muted">Updated: {{ note.updated_at|date:"d M Y, H:i" }}</p>
+        <a href="{% url 'note_detail' note.pk %}">Open note</a>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="panel"><p>You have no sticky notes yet.</p><a class="button" href="{% url 'note_create' %}">Create your first note</a></div>
+{% endif %}
+{% endblock %}

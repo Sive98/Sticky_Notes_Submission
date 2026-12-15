@@ -1,0 +1,30 @@
+flowchart LR
+    User((User))
+
+    subgraph Application["Django Sticky Notes Application"]
+        direction TB
+
+        A[View all notes]
+        B[Create note]
+        C[View note details]
+        D[Edit note]
+        E[Delete note]
+
+        F[Validate form input]
+        G[Display validation errors]
+        H[Display empty-state message]
+        I[Confirm deletion]
+    end
+
+    User --> A
+    User --> B
+    User --> C
+    User --> D
+    User --> E
+
+    B --> F
+    D --> F
+    F --> G
+
+    A --> H
+    E --> I

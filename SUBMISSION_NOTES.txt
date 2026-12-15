@@ -1,0 +1,27 @@
+# Sticky Notes Application – Resubmission Notes
+
+This package contains the Django Sticky Notes application and supporting documentation.
+
+## Improvements included
+
+1. Expanded automated test suite with 26 passing tests.
+2. Updated class diagram showing application views and components.
+3. Updated sequence diagram covering CRUD operations.
+4. Updated use-case diagram.
+5. Exported all three diagrams as PNG files.
+6. Added a manual testing report documenting completed and untested scenarios.
+7. Updated project README and automated test execution status.
+
+## Verification
+
+- Automated tests: 26 passed.
+- Django system checks: No issues identified.
+- Manual testing: Four scenarios passed.
+
+## GitHub
+
+The public GitHub repository URL must be added to sticky_github.txt after publishing the project.
+
+## Submission
+
+The virtual environment, Python cache files and local SQLite database are excluded from the submission package.

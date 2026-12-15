@@ -1,0 +1,59 @@
+classDiagram
+    class StickyNote {
+        +BigAutoField id
+        +CharField title
+        +TextField content
+        +DateTimeField created_at
+        +DateTimeField updated_at
+        +str() __str__
+    }
+
+    class StickyNoteForm {
+        +Meta model
+        +Meta fields
+        +is_valid()
+        +save()
+    }
+
+    class StickyNoteViews {
+        +note_list(request)
+        +note_create(request)
+        +note_detail(request, pk)
+        +note_update(request, pk)
+        +note_delete(request, pk)
+    }
+
+    class NoteListTemplate {
+        +Display all notes
+        +Display empty state
+    }
+
+    class NoteFormTemplate {
+        +Display create form
+        +Display edit form
+    }
+
+    class NoteDetailTemplate {
+        +Display individual note
+    }
+
+    class NoteDeleteTemplate {
+        +Display deletion confirmation
+    }
+
+    class SQLiteDatabase {
+        +Store sticky notes
+        +Retrieve sticky notes
+        +Update sticky notes
+        +Delete sticky notes
+    }
+
+    StickyNoteViews ..> StickyNoteForm : validates input
+    StickyNoteViews ..> StickyNote : retrieves and manages
+    StickyNoteForm ..> StickyNote : creates or updates
+    StickyNote --> SQLiteDatabase : stored in
+
+    StickyNoteViews ..> NoteListTemplate : renders
+    StickyNoteViews ..> NoteFormTemplate : renders
+    StickyNoteViews ..> NoteDetailTemplate : renders
+    StickyNoteViews ..> NoteDeleteTemplate : renders

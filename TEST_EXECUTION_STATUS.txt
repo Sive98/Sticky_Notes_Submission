@@ -1,0 +1,32 @@
+AUTOMATED TEST EXECUTION STATUS
+===============================
+
+Application: Django Sticky Notes
+Framework: Django 6.1.4
+Date: 15 December 2026
+
+Test command:
+python .\sticky_notes\manage.py test notes
+
+RESULT
+------
+Tests discovered: 26
+Tests passed: 26
+Failures: 0
+Errors: 0
+
+System checks: No issues identified.
+
+The automated test suite completed successfully.
+
+MANUAL TESTING
+--------------
+See MANUAL_TEST_REPORT.md.
+
+Four manual scenarios passed:
+1. Homepage empty state.
+2. Create a note.
+3. View note details.
+4. Edit a note.
+
+Deletion and invalid-form scenarios were not manually tested.
