@@ -1,4 +1,1 @@
-GitHub repository URL:
-ADD_YOUR_PUBLIC_GITHUB_REPOSITORY_URL_HERE
-
-After creating a public GitHub repository and pushing the project, replace the line above with the full repository URL.
+https://github.com/Sive98/Sticky_Notes_Submission
