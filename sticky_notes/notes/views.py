@@ -1,3 +1,5 @@
+"""Handle the sticky note application views."""
+
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import StickyNoteForm

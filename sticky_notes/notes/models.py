@@ -1,3 +1,5 @@
+"""Define the sticky note data model."""
+
 from django.db import models
 
 

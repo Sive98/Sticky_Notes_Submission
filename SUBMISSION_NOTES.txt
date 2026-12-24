@@ -20,7 +20,7 @@ This package contains the Django Sticky Notes application and supporting documen
 
 ## GitHub
 
-The public GitHub repository URL must be added to sticky_github.txt after publishing the project.
+The public GitHub repository URL is recorded in sticky_github.txt.
 
 ## Submission
 

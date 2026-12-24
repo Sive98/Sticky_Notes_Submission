@@ -1,20 +1,10 @@
+git clone https://github.com/Sive98/Sticky_Notes_Submission.git
+cd Sticky_Notes_Submission
 # Sticky Notes Application
 
 A Django web application for creating, viewing, editing and deleting personal sticky notes.
 
-## 1. Clone the GitHub Repository
-
-Open PowerShell in the directory where you want to store the project.
-
-Clone the repository:
-
-    git clone https://github.com/Sive98/Sticky_Notes_Submission.git
-
-Enter the project directory:
-
-    cd Sticky_Notes_Submission
-
-## 2. Requirements
+## Requirements
 
 - Python 3.10 or later
 - Django 6.1.4

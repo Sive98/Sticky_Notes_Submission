@@ -1,3 +1,5 @@
+"""Define forms for creating and editing sticky notes."""
+
 from django import forms
 from .models import StickyNote
 
